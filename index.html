@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <title>CONA · Talleres Formativos 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0D2260;--navy-dark:#07163D;--navy-mid:#1A3A8C;
+      --orange:#F26522;--orange-dark:#C7511A;--orange-light:#FFE5D4;
+      --blue-light:#4A90D9;--sky:#E8F0FB;
+      --white:#FFFFFF;--gray:#5A6475;--gray-light:#8B95A5;--line:#DDE5F0;--cream:#F7F9FF;
+      --success:#2ECC71;--teal:#0F6E56;--teal-light:#E1F5EE;
+    }
+    html{scroll-behavior:smooth;scroll-padding-top:70px}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--navy-dark);line-height:1.6;margin:0;padding:0;-webkit-text-size-adjust:100%}
+
+    /* HEADER */
+    header{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(13,34,96,0.08);height:64px;display:flex;align-items:center;padding:0 16px}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1400px;margin:0 auto}
+    .logo-header{height:44px;object-fit:contain}
+    .nav-menu{display:flex;list-style:none;gap:24px}
+    .nav-menu a{text-decoration:none;font-size:14px;font-weight:600;color:var(--navy);transition:color .2s;position:relative}
+    .nav-menu a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--orange);transition:width .2s}
+    .nav-menu a:hover::after{width:100%}
+    .btn-inscribir{background:var(--orange);color:var(--white);border:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.05em;transition:background .2s;text-decoration:none;text-transform:uppercase;display:inline-block;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+    .btn-inscribir:hover{background:var(--orange-dark)}
+
+    /* HAMBURGER */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;-webkit-tap-highlight-color:transparent}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* MOBILE NAV DRAWER */
+    .mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);z-index:999;padding:16px;box-shadow:0 8px 24px rgba(13,34,96,0.12)}
+    .mobile-nav.open{display:block}
+    .mobile-nav a{display:block;padding:14px 16px;font-size:15px;font-weight:600;color:var(--navy);text-decoration:none;border-radius:8px;transition:background .2s}
+    .mobile-nav a:hover{background:var(--cream)}
+    .mobile-nav .btn-inscribir{display:block;text-align:center;margin-top:12px;padding:14px;font-size:15px}
+
+    @media(max-width:900px){
+      .nav-menu{display:none}
+      .hamburger{display:flex}
+      .btn-inscribir.desktop-only{display:none}
+    }
+    @media(min-width:901px){
+      .hamburger{display:none}
+      .mobile-nav{display:none!important}
+      .btn-inscribir.desktop-only{display:inline-block}
+    }
+
+    /* HERO */
+    .hero{margin-top:64px;min-height:100svh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 50%,var(--navy-mid) 100%);padding:60px 20px 80px;position:relative;overflow:hidden;text-align:center}
+    .hero::before{content:'';position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(242,101,34,0.1) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+    .hero-content{position:relative;z-index:2;max-width:760px;margin:0 auto;width:100%}
+    .hero-logo{height:220px;max-width:90%;margin-bottom:24px;object-fit:contain;animation:fadeInDown .8s ease}
+    .hero-sub{font-size:16px;color:rgba(255,255,255,0.8);margin-bottom:36px;line-height:1.7;animation:slideUp .8s ease .3s backwards;padding:0 8px}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:slideUp .8s ease .4s backwards}
+    .btn-primary,.btn-secondary{padding:15px 32px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.05em;transition:all .2s;text-transform:uppercase;border:none;cursor:pointer;display:inline-block;-webkit-tap-highlight-color:transparent;min-height:50px}
+    .btn-primary{background:var(--orange);color:#fff}
+    .btn-primary:hover{background:var(--orange-dark)}
+    .btn-secondary{background:transparent;border:2px solid rgba(255,255,255,0.6);color:#fff}
+    .btn-secondary:hover{border-color:#fff;background:rgba(255,255,255,0.1)}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.1);animation:slideUp .8s ease .5s backwards}
+    .stat{text-align:center}
+    .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--orange);line-height:1}
+    .stat-label{font-size:11px;color:rgba(255,255,255,0.6);margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+    @keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+    @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+    /* SECCIONES BASE */
+    section{padding:72px 20px}
+    .section-inner{max-width:1200px;margin:0 auto}
+    .section-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:10px}
+    .section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,5vw,44px);font-weight:900;color:var(--navy-dark);margin-bottom:14px;text-transform:uppercase;line-height:1.1}
+    .section-sub{font-size:14px;color:var(--gray);max-width:700px;margin-bottom:40px;line-height:1.7}
+
+    /* TALLERES TABS */
+    .talleres-section{background:var(--cream)}
+    .area-tabs{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+    .area-tab{padding:11px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--white);color:var(--gray);transition:all .2s;letter-spacing:.04em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;min-height:44px}
+    .area-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+    /* CARRUSEL */
+    .carousel-wrapper{position:relative}
+    .carousel-track-outer{overflow:hidden;border-radius:12px;-webkit-overflow-scrolling:touch}
+    .carousel-track{display:flex;gap:16px;transition:transform .4s cubic-bezier(.25,.46,.45,.94);padding:8px 0;will-change:transform}
+    .taller-card{background:var(--white);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex:0 0 260px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(13,34,96,0.04);transition:all .3s}
+    .taller-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(13,34,96,0.12);border-color:var(--orange)}
+    .taller-img-wrap{position:relative;height:160px;overflow:hidden}
+    .taller-img{width:100%;height:100%;object-fit:cover}
+    .taller-badge{position:absolute;top:10px;right:10px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase}
+    .taller-body{padding:16px;flex:1;display:flex;flex-direction:column}
+    .taller-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+    .taller-area{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);font-weight:700}
+    .taller-level{font-size:10px;background:var(--sky);color:var(--navy);padding:3px 8px;border-radius:6px;font-weight:600;white-space:nowrap}
+    .taller-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--navy-dark);margin-bottom:6px;text-transform:uppercase;line-height:1.2}
+    .taller-desc{font-size:12px;color:var(--gray);flex:1;line-height:1.6;margin-bottom:12px}
+    .taller-meta{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);gap:8px}
+    .taller-info{font-size:11px;color:var(--gray)}
+    .btn-enroll{background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:9px 14px;border-radius:6px;text-decoration:none;letter-spacing:.05em;transition:background .2s;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;min-height:38px}
+    .btn-enroll:hover{background:var(--orange)}
+    .carousel-nav{display:flex;gap:12px;justify-content:center;margin-top:20px}
+    .carousel-btn{background:var(--white);border:2px solid var(--line);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--navy);-webkit-tap-highlight-color:transparent}
+    .carousel-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+    .carousel-dots{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px}
+    .carousel-dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+    .carousel-dot.active{background:var(--orange);width:24px;border-radius:4px}
+
+    /* SWIPE HINT MOBILE */
+    .swipe-hint{display:none;text-align:center;font-size:12px;color:var(--gray-light);margin-top:8px}
+    @media(max-width:600px){.swipe-hint{display:block}}
+
+    /* SEDES */
+    .sedes-gallery{background:var(--white);padding:72px 20px}
+    .sede-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+    .sede-gallery-card{border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(13,34,96,0.08);transition:all .3s;cursor:pointer;border:3px solid transparent;-webkit-tap-highlight-color:transparent}
+    .sede-gallery-card:hover,.sede-gallery-card:active{transform:translateY(-4px);box-shadow:0 14px 36px rgba(13,34,96,0.15)}
+    .sede-gallery-card.selected{border-color:var(--orange)}
+    .sede-image{width:100%;height:220px;object-fit:cover;display:block}
+    .sede-info{padding:18px;background:var(--white)}
+    .sede-info-name{font-weight:700;font-size:15px;color:var(--navy-dark);margin-bottom:4px;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif}
+    .sede-info-type{font-size:12px;color:var(--gray);margin-bottom:10px}
+    .sede-info-count{font-size:13px;color:var(--orange);font-weight:600;margin-bottom:10px}
+    .sede-btn-ver{width:100%;padding:12px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;border:none;border-radius:8px;cursor:pointer;text-transform:uppercase;transition:background .2s;min-height:44px;-webkit-tap-highlight-color:transparent}
+    .sede-btn-ver:hover{background:var(--orange)}
+    .sede-selected-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase}
+
+    /* TARIFARIO */
+    .tarifas-section{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%);padding:72px 20px;color:#fff}
+    .tarifas-inner{max-width:1200px;margin:0 auto}
+    .tarifas-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-light);font-weight:700;margin-bottom:10px}
+    .tarifas-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,5vw,44px);font-weight:900;margin-bottom:10px;text-transform:uppercase}
+    .tarifas-sub{font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:36px;max-width:700px;line-height:1.7}
+    .tarifa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:36px}
+    .tarifa-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:28px;transition:all .3s}
+    .tarifa-card:hover{background:rgba(255,255,255,0.12);border-color:var(--orange);transform:translateY(-4px)}
+    .tarifa-type{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-light);font-weight:700;margin-bottom:10px}
+    .tarifa-titulo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;text-transform:uppercase;color:#fff}
+    .tarifa-precio{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:var(--orange);margin-bottom:20px}
+    .tarifa-list{list-style:none;margin-bottom:20px}
+    .tarifa-list li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1);font-size:13px;color:rgba(255,255,255,0.8);display:flex;justify-content:space-between}
+    .tarifa-list li:last-child{border:none}
+    .btn-submit{background:var(--orange);color:#fff;padding:14px 24px;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:.05em;transition:background .2s;min-height:48px;-webkit-tap-highlight-color:transparent}
+    .btn-submit:hover{background:var(--orange-dark)}
+
+    /* BIENESTAR */
+    .bienestar-section{background:var(--cream)}
+    .bienestar-hero{background:linear-gradient(135deg,#0D2260 0%,#1A3A8C 60%,#2a5298 100%);border-radius:20px;padding:48px 36px;margin-bottom:40px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+    .bienestar-hero::after{content:'💚';position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:180px;opacity:.05;line-height:1;pointer-events:none}
+    .bienestar-hero-text h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;text-transform:uppercase;line-height:1.1;margin-bottom:14px}
+    .bienestar-hero-text p{color:rgba(255,255,255,0.8);font-size:15px;line-height:1.7;margin-bottom:24px}
+    .bienestar-hero-visual{display:flex;flex-direction:column;gap:12px}
+    .bw-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:13px 20px;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600;transition:all .3s}
+    .bw-pill-icon{font-size:20px;flex-shrink:0}
+    .bw-pill-free{background:rgba(15,110,86,0.3);border-color:rgba(15,110,86,0.5)}
+
+    .bienestar-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:40px}
+    .bw-card{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden}
+    .bw-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);opacity:0;transition:opacity .3s}
+    .bw-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(13,34,96,0.1)}
+    .bw-card:hover::before{opacity:1}
+    .bw-card-icon{width:48px;height:48px;border-radius:12px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+    .bw-card-title{font-weight:700;font-size:15px;color:var(--navy-dark);margin-bottom:6px}
+    .bw-card-desc{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:14px}
+    .bw-card-tag{display:inline-block;background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+
+    .bienestar-contacto{background:linear-gradient(135deg,#07163D 0%,#0D2260 100%);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    .bc-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:#fff;text-transform:uppercase;margin-bottom:6px}
+    .bc-sub{color:rgba(255,255,255,0.6);font-size:13px;margin-bottom:20px}
+    .wsp-btn{display:flex;align-items:center;gap:12px;background:#25D366;border:none;color:#fff;padding:16px 24px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s;text-decoration:none;width:100%;justify-content:center;margin-bottom:10px;-webkit-tap-highlight-color:transparent;min-height:52px}
+    .wsp-btn:hover{background:#1ebe5d;transform:translateY(-2px)}
+    .wsp-btn-outline{background:transparent;border:2px solid rgba(37,211,102,0.5);color:#fff}
+    .wsp-btn-outline:hover{background:rgba(37,211,102,0.1);border-color:#25D366}
+    .wsp-icon{width:24px;height:24px;flex-shrink:0}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.65);z-index:2000;align-items:flex-end;justify-content:center;padding:0}
+    .modal-overlay.active{display:flex}
+    .modal{background:#fff;border-radius:20px 20px 0 0;padding:28px 24px 40px;width:100%;max-height:92svh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,0.25);animation:modalSlideUp .35s ease}
+    @keyframes modalSlideUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+    .modal-handle{width:40px;height:4px;background:var(--line);border-radius:2px;margin:0 auto 20px;display:block}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;border-bottom:2px solid var(--line);padding-bottom:16px}
+    .modal-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--navy-dark);text-transform:uppercase}
+    .modal-close{background:var(--cream);border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--gray);transition:all .2s;-webkit-tap-highlight-color:transparent}
+    .modal-close:hover{background:var(--line);color:var(--navy)}
+    .form-group{margin-bottom:20px}
+    .form-label{display:block;font-weight:600;margin-bottom:6px;color:var(--navy-dark);font-size:14px}
+    .form-input,.form-select,.form-textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:'Inter',sans-serif;font-size:16px;transition:border-color .2s;background:var(--white);-webkit-appearance:none;appearance:none}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--orange)}
+    .form-textarea{resize:vertical;min-height:90px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .checkbox-group{margin-bottom:20px}
+    .checkbox-item{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+    .checkbox-item input{margin-top:2px;cursor:pointer;width:20px;height:20px;min-width:20px;accent-color:var(--orange)}
+    .checkbox-label{cursor:pointer;font-size:14px;color:var(--navy-dark)}
+    .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+    .btn-cancel{background:var(--cream);color:var(--navy-dark);padding:14px 24px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:.05em;transition:all .2s;min-height:50px;-webkit-tap-highlight-color:transparent}
+    .btn-cancel:hover{border-color:var(--navy);background:var(--white)}
+
+    /* FOOTER */
+    footer{background:var(--navy-dark);color:rgba(255,255,255,0.6);padding:56px 20px 32px}
+    .footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-bottom:36px}
+    .footer-col h4{color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-weight:700}
+    .footer-col ul{list-style:none}
+    .footer-col li{margin-bottom:10px}
+    .footer-col a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:13px;transition:color .2s}
+    .footer-col a:hover{color:var(--orange)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;text-align:center;font-size:12px;max-width:1200px;margin:0 auto}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      section{padding:56px 16px}
+      .sedes-gallery{padding:56px 16px}
+      .tarifas-section{padding:56px 16px}
+      .hero{padding:48px 16px 60px}
+      .hero-logo{height:160px}
+      .hero-stats{grid-template-columns:repeat(3,1fr);gap:12px}
+      .stat-num{font-size:34px}
+      .stat-label{font-size:10px}
+      .hero-sub{font-size:15px}
+      .form-row{grid-template-columns:1fr}
+      .form-actions{grid-template-columns:1fr}
+      .sede-gallery-grid{grid-template-columns:1fr}
+      .footer-content{grid-template-columns:1fr 1fr}
+      .bienestar-hero{grid-template-columns:1fr;padding:32px 24px;gap:24px}
+      .bienestar-hero::after{display:none}
+      .bienestar-contacto{grid-template-columns:1fr;padding:28px 24px}
+      .taller-card{flex:0 0 240px}
+      .area-tab{padding:10px 16px;font-size:12px}
+      .modal-overlay{align-items:flex-end;padding:0}
+      .modal{border-radius:20px 20px 0 0;padding:24px 20px 48px}
+    }
+    @media(max-width:480px){
+      .hero-stats{grid-template-columns:repeat(3,1fr)}
+      .stat-num{font-size:28px}
+      .taller-card{flex:0 0 220px}
+      .footer-content{grid-template-columns:1fr}
+      .btn-primary,.btn-secondary{padding:14px 24px;font-size:14px;width:100%;max-width:280px}
+      .hero-actions{flex-direction:column;align-items:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <img src="https://lh3.googleusercontent.com/d/1j0YYpmvOWS0hzI4uhulYe0n6Q68Hy-kB=s1000" alt="CONA" class="logo-header">
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#talleres">Talleres</a></li>
+        <li><a href="#sedes">Sedes</a></li>
+        <li><a href="#tarifas">Tarifas</a></li>
+        <li><a href="#bienestar">Bienestar</a></li>
+      </ul>
+    </nav>
+    <a class="btn-inscribir desktop-only" href="#" onclick="openInscripcion();return false;">Inscribirse</a>
+    <button class="hamburger" id="hamburger" aria-label="Menú" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="#talleres" onclick="closeMenu()">⚽ Talleres</a>
+  <a href="#sedes" onclick="closeMenu()">📍 Sedes</a>
+  <a href="#tarifas" onclick="closeMenu()">💳 Tarifas</a>
+  <a href="#bienestar" onclick="closeMenu()">💚 Bienestar</a>
+  <a class="btn-inscribir" href="#" onclick="closeMenu();openInscripcion();return false;">Inscribirse ahora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <img src="https://lh3.googleusercontent.com/d/1iX941BwPgkmFQoNlo06ilpU_03hlFCOs=s1000" alt="CONA Logo" class="hero-logo">
+    <p class="hero-sub">Una amplia oferta de talleres deportivos, artísticos y cognitivos para niños, jóvenes y adultos. Espacios que impulsan el talento, fortalecen habilidades y fomentan una vida activa.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('talleres').scrollIntoView({behavior:'smooth'})">Ver talleres</button>
+      <button class="btn-secondary" onclick="document.getElementById('tarifas').scrollIntoView({behavior:'smooth'})">Ver tarifas</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Actividades</div></div>
+      <div class="stat"><div class="stat-num">14</div><div class="stat-label">Sedes</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratis aportantes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TALLERES POR ÁREA -->
+<section class="talleres-section" id="talleres">
+  <div class="section-inner">
+    <div class="section-label">20 talleres</div>
+    <h2 class="section-title">Talleres por Categorías</h2>
+    <p class="section-sub">Deportiva, Artística y Cognitiva. Diseñados para niños, jóvenes y adultos afiliados a CONA.</p>
+    <div class="area-tabs" id="area-tabs"></div>
+    <div class="carousel-wrapper">
+      <div class="carousel-track-outer" id="carousel-outer">
+        <div class="carousel-track" id="carousel-track"></div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" onclick="carouselPrev()" aria-label="Anterior">&#8592;</button>
+        <button class="carousel-btn" onclick="carouselNext()" aria-label="Siguiente">&#8594;</button>
+      </div>
+      <div class="carousel-dots" id="carousel-dots"></div>
+      <p class="swipe-hint">← Desliza para ver más →</p>
+    </div>
+  </div>
+</section>
+
+<!-- SEDES -->
+<section class="sedes-gallery" id="sedes">
+  <div class="section-inner">
+    <div class="section-label">Presencia Nacional</div>
+    <h2 class="section-title">Nuestros Centros y Núcleos Deportivos</h2>
+    <p class="section-sub">Selecciona una sede para ver su tarifario y talleres disponibles.</p>
+    <div class="sede-gallery-grid" id="sedes-gallery"></div>
+  </div>
+</section>
+
+<!-- TARIFARIO -->
+<section class="tarifas-section" id="tarifas">
+  <div class="tarifas-inner">
+    <div class="tarifas-label">Inversión</div>
+    <h2 class="tarifas-title">Tarifario 2026</h2>
+    <p class="tarifas-sub" id="tarifas-sede-info">Selecciona una sede arriba para ver su tarifario.</p>
+    <div class="tarifa-grid" id="tarifa-grid"></div>
+  </div>
+</section>
+
+<!-- BIENESTAR INTEGRAL -->
+<section class="bienestar-section" id="bienestar">
+  <div class="section-inner">
+    <div class="section-label">Salud mental y bienestar</div>
+    <h2 class="section-title">Programa de bienestar integral</h2>
+    <p class="section-sub">Acompañamiento profesional gratuito para todas las familias inscritas.</p>
+
+    <div class="bienestar-hero">
+      <div class="bienestar-hero-text">
+        <h2>Cuidamos tu bienestar integral</h2>
+        <p>Ofrecemos acompañamiento psicológico gratuito para trabajadores aportantes y sus familias, con profesionales certificados.</p>
+        <a href="#" onclick="abrirWSPBienestar(event)" class="wsp-btn" style="max-width:280px">
+          <svg class="wsp-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+      <div class="bienestar-hero-visual">
+        <div class="bw-pill bw-pill-free"><span class="bw-pill-icon">✅</span><span>Atención 100% gratuita para aportantes</span></div>
+        <div class="bw-pill"><span class="bw-pill-icon">🧠</span><span>Atención psicológica individual</span></div>
+        <div class="bw-pill"><span class="bw-pill-icon">👨‍👩‍👧</span><span>Atención familiar y grupal</span></div>
+        <div class="bw-pill"><span class="bw-pill-icon">📋</span><span>Talleres grupales de bienestar</span></div>
+        <div class="bw-pill"><span class="bw-pill-icon">🎓</span><span>Profesionales certificados</span></div>
+        <div class="bw-pill"><span class="bw-pill-icon">📅</span><span>Cita previa flexible por sede</span></div>
+      </div>
+    </div>
+
+    <div class="bienestar-cards-grid">
+      <div class="bw-card">
+        <div class="bw-card-icon">🧠</div>
+        <div class="bw-card-title">Psicología Individual</div>
+        <div class="bw-card-desc">Sesiones personalizadas para adultos y niños con profesionales especializados.</div>
+        <span class="bw-card-tag">Gratuito</span>
+      </div>
+      <div class="bw-card">
+        <div class="bw-card-icon">👨‍👩‍👧</div>
+        <div class="bw-card-title">Terapia Familiar</div>
+        <div class="bw-card-desc">Acompañamiento para toda la familia en comunicación, crianza y resolución de conflictos.</div>
+        <span class="bw-card-tag">Gratuito</span>
+      </div>
+      <div class="bw-card">
+        <div class="bw-card-icon">🤝</div>
+        <div class="bw-card-title">Talleres Grupales</div>
+        <div class="bw-card-desc">Manejo del estrés, inteligencia emocional y habilidades sociales en grupo.</div>
+        <span class="bw-card-tag">Gratuito</span>
+      </div>
+      <div class="bw-card">
+        <div class="bw-card-icon">🌱</div>
+        <div class="bw-card-title">Orientación Vocacional</div>
+        <div class="bw-card-desc">Guía profesional para jóvenes en elección de carrera y desarrollo personal.</div>
+        <span class="bw-card-tag">Gratuito</span>
+      </div>
+    </div>
+
+    <div class="bienestar-contacto">
+      <div>
+        <div class="bc-title">¿Listo para empezar?</div>
+        <div class="bc-sub">Escríbenos al WhatsApp y te ayudamos a agendar tu cita o resolver tus dudas.</div>
+        <a href="#" onclick="abrirWSPTalleres(event)" class="wsp-btn">
+          <svg class="wsp-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Info talleres por WhatsApp
+        </a>
+        <a href="#" onclick="abrirWSPBienestar(event)" class="wsp-btn wsp-btn-outline">
+          <svg class="wsp-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar cita psicológica
+        </a>
+      </div>
+      <div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Atención psicológica</div>
+        <div style="color:#25D366;font-size:20px;font-weight:800;margin-bottom:16px">985 298 847</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:6px">📱 Respuesta rápida por WhatsApp</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:6px">🕐 Lunes a viernes, 8am – 6pm</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:18px">📍 Horarios escalonados por sede</div>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:14px">
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">También disponible</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:6px">📞 920 162 906</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.7)">📞 985 315 485</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-col">
+      <h4>Acerca de CONA</h4>
+      <ul>
+        <li><a href="#">¿Quiénes somos?</a></li>
+        <li><a href="#">Nuestras sedes</a></li>
+        <li><a href="#">Afiliación</a></li>
+        <li><a href="#">Transparencia</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programa</h4>
+      <ul>
+        <li><a href="#">Vacaciones Útiles</a></li>
+        <li><a href="#">Talleres Formativos</a></li>
+        <li><a href="#">Bienestar Integral</a></li>
+        <li><a href="#">Certificados</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:985298847">985 298 847</a></li>
+        <li><a href="tel:920162906">920 162 906</a></li>
+        <li><a href="tel:985315485">985 315 485</a></li>
+        <li><a href="#">Lima, Perú</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Términos de servicio</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Políticas de reembolso</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CONA · Fondo de los Trabajadores en Construcción · Todos los derechos reservados</div>
+</footer>
+
+<!-- MODAL INSCRIPCIÓN (bottom sheet en móvil) -->
+<div class="modal-overlay" id="modal-inscripcion">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h2 class="modal-title">Inscripción</h2>
+      <button class="modal-close" onclick="closeInscripcion()" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="form-inscripcion" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nombre del participante *</label>
+          <input type="text" class="form-input" autocomplete="given-name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">DNI *</label>
+          <input type="text" class="form-input" inputmode="numeric" placeholder="12345678" maxlength="8" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Edad *</label>
+          <input type="number" class="form-input" inputmode="numeric" min="0" max="100" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono *</label>
+          <input type="tel" class="form-input" inputmode="tel" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Correo electrónico *</label>
+        <input type="email" class="form-input" inputmode="email" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Sede de interés *</label>
+        <select class="form-select" required id="form-sede">
+          <option value="">Selecciona una sede</option>
+          <option value="ate">Ate</option>
+          <option value="huacho">Huacho</option>
+          <option value="ves">Villa El Salvador</option>
+          <option value="callao">Callao</option>
+          <option value="trujillo">Trujillo</option>
+          <option value="arequipa">Arequipa</option>
+          <option value="chiclayo">Chiclayo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Taller(es) de interés *</label>
+        <textarea class="form-textarea" placeholder="Ej: Karate Kids, Natación Niños..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">¿Eres aportante CONA?</label>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="radio" name="aportante" value="si" id="aportante-si">
+            <label for="aportante-si" class="checkbox-label">Sí, con carnet vigente</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="radio" name="aportante" value="no" id="aportante-no" checked>
+            <label for="aportante-no" class="checkbox-label">No, soy particular</label>
+          </div>
+        </div>
+      </div>
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="terminos" required>
+          <label for="terminos" class="checkbox-label">Acepto los términos y condiciones *</label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" onclick="closeInscripcion()">Cancelar</button>
+        <button type="submit" class="btn-submit" style="border-radius:10px;width:100%;min-height:50px">Enviar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const WSP_TALLERES = '51985298847';
+const WSP_BIENESTAR = '51985298847';
+
+function abrirWSPTalleres(e){e.preventDefault();const m=encodeURIComponent('Hola CONA 👋 Quisiera información sobre los *Talleres Formativos 2026*. ¿Me pueden ayudar?');window.open('https://wa.me/'+WSP_TALLERES+'?text='+m,'_blank')}
+function abrirWSPBienestar(e){e.preventDefault();const m=encodeURIComponent('Hola CONA 👋 Me interesa el *Programa de Bienestar Integral*. Quisiera agendar una cita psicológica.');window.open('https://wa.me/'+WSP_BIENESTAR+'?text='+m,'_blank')}
+
+function toggleMenu(){
+  const h=document.getElementById('hamburger');
+  const n=document.getElementById('mobile-nav');
+  h.classList.toggle('open');
+  n.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+const sedesData={
+  ate:{nombre:'Ate',tipo:'Centro Recreacional',imagen:'https://lh3.googleusercontent.com/d/1ohs4pTtAu3GocyKvYy8-fTJVd-7atw5M=s1000',talleres:20,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Natación incluida','Sin límite de cursos']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 230',lista:['Acceso completo','6 semanas de clases','Certificado oficial']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 310',lista:['Doble inscripción','6 semanas','Certificados']}]},
+  huacho:{nombre:'Huacho',tipo:'Centro Recreacional',imagen:'https://lh3.googleusercontent.com/d/15WNxVSn8GCBwEgL0KIPH70pHQD_iFZ-5=s1000',talleres:18,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Piscina incluida','Sin límite de cursos']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 220',lista:['Acceso completo','6 semanas','Certificado']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 300',lista:['Doble inscripción','6 semanas','Certificados']}]},
+  ves:{nombre:'Villa El Salvador',tipo:'Núcleo Deportivo',imagen:'https://lh3.googleusercontent.com/d/1h_aSwEuyOws9fme1sOTrEGuBNoYDU-zb=s1000',talleres:16,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Acceso completo','Sin costo']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 210',lista:['Acceso completo','6 semanas','Certificado']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 290',lista:['Doble inscripción','6 semanas','Certificados']}]},
+  callao:{nombre:'Callao',tipo:'Módulo de Servicios',imagen:'https://lh3.googleusercontent.com/d/1ZJWLSPcV5Nsvsn66FkAvOhqUnb-GZ1eQ=s1000',talleres:14,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Acceso sin límite','Gratuito']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 200',lista:['Acceso completo','6 semanas','Certificado']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 280',lista:['Doble inscripción','6 semanas','Certificados']}]},
+  trujillo:{nombre:'Trujillo',tipo:'Centro Recreacional',imagen:'https://lh3.googleusercontent.com/d/1RdZApxIqD81bRdkhgsrQ9DKUwqI8qtZ3=s1000',talleres:19,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Piscina incluida','Sin límite']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 225',lista:['Acceso completo','6 semanas','Certificado']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 305',lista:['Doble inscripción','6 semanas','Certificados']}]},
+  arequipa:{nombre:'Arequipa',tipo:'Centro Recreacional',imagen:'https://lh3.googleusercontent.com/d/1D6wiVf1aY-093t8sEvh_lFGaGMd13X-g=s1000',talleres:17,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Acceso completo','Sin costo']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 215',lista:['Acceso completo','6 semanas','Certificado']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 295',lista:['Doble inscripción','6 semanas','Certificados']}]},
+  chiclayo:{nombre:'Chiclayo',tipo:'Núcleo Deportivo',imagen:'https://lh3.googleusercontent.com/d/1NP8ZJoSLhtDJnyPKiRFdUZFMEsk0w2Hz=s1000',talleres:15,tarifas:[{tipo:'Aportante CONA',titulo:'Gratuito',precio:'S/ 0',lista:['Todos los talleres','Acceso sin límite','Gratuito']},{tipo:'Particular',titulo:'1 Taller',precio:'S/ 205',lista:['Acceso completo','6 semanas','Certificado']},{tipo:'Particular',titulo:'2 Talleres',precio:'S/ 285',lista:['Doble inscripción','6 semanas','Certificados']}]}
+};
+
+const talleresData={
+  deportiva:[
+    {nombre:'Fútbol Kids',edad:'4–10 años',desc:'Técnica básica, reglas del juego y trabajo en equipo.',imagen:'https://lh3.googleusercontent.com/d/1OsnoVk1FdK_Sxqf3NQIZ1gBB1vjxduM_=s1000'},
+    {nombre:'Fútbol Teens',edad:'11–17 años',desc:'Fútbol formativo avanzado: táctica y competencia.',imagen:'https://lh3.googleusercontent.com/d/1vcVb0ZICdJ3SSlpE3a5l9vvpVVHaMyfl=s1000'},
+    {nombre:'Karate Kids',edad:'4–12 años',desc:'Disciplina marcial con énfasis en valores y respeto.',imagen:'https://lh3.googleusercontent.com/d/1iRLkpzLmOX_qUwL_B0KgrNl3z1zxUYWO=s1000'},
+    {nombre:'Karate Teens',edad:'13–17 años',desc:'Técnica avanzada, katas y kumite controlado.',imagen:'https://lh3.googleusercontent.com/d/1vb-9itCtKAUgKJIX6uVQgs8yZfvkXm-s=s1000'},
+    {nombre:'Natación Niños',edad:'4–12 años',desc:'Aprendizaje de los cuatro estilos básicos con seguridad.',imagen:'https://lh3.googleusercontent.com/d/1XuMephXylvbZcny2H2NWY7wfA9AhXic5=s1000'},
+    {nombre:'Natación Jóvenes',edad:'13–17 años',desc:'Perfeccionamiento de técnica en los cuatro estilos.',imagen:'https://lh3.googleusercontent.com/d/1gAZzgAsRVQxHIXRoDxrbYTudV1Y8NiWB=s1000'},
+    {nombre:'Natación Adultos',edad:'18+ años',desc:'Desde nivel principiante hasta perfeccionamiento.',imagen:'https://lh3.googleusercontent.com/d/100BhdhdpsyjxVkIJrxXIHzadZJIfxEG-=s1000'},
+    {nombre:'Vóley',edad:'Todas las edades',desc:'Técnica de saque, recepción, bloqueo y ataque.',imagen:'https://lh3.googleusercontent.com/d/1XGzrzPaMKYstrRGlvH5Q7WmIWNnDdBw6=s1000'},
+    {nombre:'Básquet',edad:'11–17 años',desc:'Fundamentos del baloncesto y toma de decisiones.',imagen:'https://lh3.googleusercontent.com/d/1Wd0E_13Bjpts8KyOJT06oNC42APRZhK-=s1000'},
+    {nombre:'Ajedrez',edad:'Todas las edades',desc:'Pensamiento estratégico, concentración y decisiones.',imagen:'https://lh3.googleusercontent.com/d/1oICJ258SSfMXEakRcjoR9tnQd6Ixpd4U=s1000'}
+  ],
+  artistica:[
+    {nombre:'Dibujo y Pintura',edad:'Todas las edades',desc:'Técnicas artísticas en diferentes soportes y estilos.',imagen:'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400&h=200&fit=crop'},
+    {nombre:'Baile Moderno Niños',edad:'4–12 años',desc:'Movimientos básicos, coordinación rítmica y expresión.',imagen:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=200&fit=crop'},
+    {nombre:'Baile Moderno Jóvenes',edad:'13–17 años',desc:'Urban dance, hip hop y coreografías grupales.',imagen:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=200&fit=crop'},
+    {nombre:'Danzas Folklóricas',edad:'Todas las edades',desc:'Marinera, huayno, saya y danzas tradicionales del Perú.',imagen:'https://images.unsplash.com/photo-1504987967410-c1a2c3ff9c1f?w=400&h=200&fit=crop'},
+    {nombre:'Guitarra',edad:'10+ años',desc:'Acordes básicos, ritmos y canciones populares.',imagen:'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400&h=200&fit=crop'},
+    {nombre:'Cocina Creativa',edad:'Todas las edades',desc:'Recetas peruanas e internacionales con técnicas básicas.',imagen:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=200&fit=crop'},
+    {nombre:'Teatro y Actuación',edad:'Niños y jóvenes',desc:'Expresión corporal, dicción y dramatización.',imagen:'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=200&fit=crop'},
+    {nombre:'Manualidades',edad:'Adultos',desc:'Técnicas artesanales para emprendimiento y negocios.',imagen:'https://images.unsplash.com/photo-1609654157277-b0ecb8ac8056?w=400&h=200&fit=crop'}
+  ],
+  cognitiva:[
+    {nombre:'Inglés',edad:'Todas las edades',desc:'Curso comunicativo desde nivel básico a avanzado.',imagen:'https://images.unsplash.com/photo-1427504494859-4c5e1c61a159?w=400&h=200&fit=crop'},
+    {nombre:'Oratoria Kids',edad:'4–12 años',desc:'Hablar en público con confianza desde pequeño.',imagen:'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=200&fit=crop'},
+    {nombre:'Oratoria Teens',edad:'13–17 años',desc:'Debate, discurso y liderazgo para adolescentes.',imagen:'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=200&fit=crop'},
+    {nombre:'Taller de Lectura',edad:'Todas las edades',desc:'Comprensión lectora, análisis de textos y escritura.',imagen:'https://images.unsplash.com/photo-1507842217343-583f20270319?w=400&h=200&fit=crop'},
+    {nombre:'Estimulación Temprana',edad:'0–3 años',desc:'Desarrollo sensorial, motor y cognitivo para bebés.',imagen:'https://images.unsplash.com/photo-1503454537688-e6fdc0de4d12?w=400&h=200&fit=crop'},
+    {nombre:'Terapia de Lenguaje',edad:'Niños',desc:'Mejora de comunicación verbal y pronunciación.',imagen:'https://images.unsplash.com/photo-1609654157277-b0ecb8ac8056?w=400&h=200&fit=crop'},
+    {nombre:'Cuenta Cuentos',edad:'4–10 años',desc:'Narración de cuentos, fábulas y leyendas.',imagen:'https://images.unsplash.com/photo-1507842217343-583f20270319?w=400&h=200&fit=crop'},
+    {nombre:'Belleza y Cuidado',edad:'Adultos',desc:'Manicure, pedicure y técnicas de belleza profesional.',imagen:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=200&fit=crop'}
+  ]
+};
+
+let sedeActual=null,carouselOffset=0,carouselArea='deportiva';
+const CARD_W=256;
+
+function init(){renderTalleres();renderGaleriaSedes();initTouchCarousel()}
+
+function renderTalleres(){
+  const areas=['deportiva','artistica','cognitiva'];
+  const tabs=document.getElementById('area-tabs');
+  tabs.innerHTML=areas.map((area,i)=>`<button class="area-tab ${i===0?'active':''}" onclick="filterArea('${area}',this)">${area==='deportiva'?'⚽':area==='artistica'?'🎨':'🧠'} ${area.charAt(0).toUpperCase()+area.slice(1)} (${talleresData[area].length})</button>`).join('');
+  renderCarousel('deportiva');
+}
+
+function filterArea(area,btn){
+  document.querySelectorAll('.area-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  carouselOffset=0;carouselArea=area;
+  renderCarousel(area);
+}
+
+function renderCarousel(area){
+  const track=document.getElementById('carousel-track');
+  track.innerHTML=talleresData[area].map(t=>`
+    <div class="taller-card">
+      <div class="taller-img-wrap"><img src="${t.imagen}" alt="${t.nombre}" class="taller-img" loading="lazy"><div class="taller-badge">Popular</div></div>
+      <div class="taller-body">
+        <div class="taller-top"><span class="taller-area">${area.toUpperCase()}</span><span class="taller-level">${t.edad}</span></div>
+        <h3 class="taller-name">${t.nombre}</h3>
+        <p class="taller-desc">${t.desc}</p>
+        <div class="taller-meta"><span class="taller-info">2x semana · 1 hora</span><button class="btn-enroll" onclick="openInscripcion()">Inscribirse</button></div>
+      </div>
+    </div>`).join('');
+  track.style.transform='translateX(0)';
+  carouselOffset=0;
+  renderDots(area);
+}
+
+function getVisibleCount(){const w=document.getElementById('carousel-outer').offsetWidth;return Math.max(1,Math.floor((w+16)/(CARD_W+16)))}
+
+function carouselNext(){const total=talleresData[carouselArea].length;const vis=getVisibleCount();if(carouselOffset<total-vis){carouselOffset++;updateCarouselPos()}}
+function carouselPrev(){if(carouselOffset>0){carouselOffset--;updateCarouselPos()}}
+
+function updateCarouselPos(){
+  document.getElementById('carousel-track').style.transform=`translateX(-${carouselOffset*(CARD_W+16)}px)`;
+  renderDots(carouselArea);
+}
+
+function renderDots(area){
+  const total=talleresData[area].length;const vis=getVisibleCount();
+  const pages=Math.max(1,total-vis+1);
+  document.getElementById('carousel-dots').innerHTML=Array.from({length:pages},(_,i)=>`<div class="carousel-dot ${i===carouselOffset?'active':''}" onclick="goToDot(${i})"></div>`).join('');
+}
+
+function goToDot(i){carouselOffset=i;updateCarouselPos()}
+
+function initTouchCarousel(){
+  const outer=document.getElementById('carousel-outer');
+  let startX=0,startOffset=0,dragging=false;
+  outer.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startOffset=carouselOffset;dragging=true},{passive:true});
+  outer.addEventListener('touchend',e=>{
+    if(!dragging)return;dragging=false;
+    const dx=startX-e.changedTouches[0].clientX;
+    if(Math.abs(dx)>40){dx>0?carouselNext():carouselPrev()}
+  },{passive:true});
+}
+
+function renderGaleriaSedes(){
+  document.getElementById('sedes-gallery').innerHTML=Object.entries(sedesData).map(([key,sede])=>`
+    <div class="sede-gallery-card ${sedeActual===key?'selected':''}" id="sede-card-${key}" onclick="selectSede('${key}')">
+      <img src="${sede.imagen}" alt="${sede.nombre}" class="sede-image" loading="lazy">
+      <div class="sede-info">
+        ${sedeActual===key?'<div class="sede-selected-badge">✓ Sede seleccionada</div>':''}
+        <div class="sede-info-name">${sede.nombre}</div>
+        <div class="sede-info-type">${sede.tipo}</div>
+        <div class="sede-info-count">+${sede.talleres} talleres disponibles</div>
+        <button class="sede-btn-ver">${sedeActual===key?'Ver tarifas ↓':'Seleccionar sede'}</button>
+      </div>
+    </div>`).join('');
+}
+
+function selectSede(key){
+  sedeActual=key;renderGaleriaSedes();updateTarifas();
+  setTimeout(()=>{document.getElementById('tarifas').scrollIntoView({behavior:'smooth'})},100);
+}
+
+function updateTarifas(){
+  if(!sedeActual)return;
+  const sede=sedesData[sedeActual];
+  document.getElementById('tarifas-sede-info').textContent=`Tarifario 2026 · Sede ${sede.nombre} (${sede.tipo})`;
+  document.getElementById('tarifa-grid').innerHTML=sede.tarifas.map(tarifa=>`
+    <div class="tarifa-card">
+      <div class="tarifa-type">${tarifa.tipo}</div>
+      <div class="tarifa-titulo">${tarifa.titulo}</div>
+      <div class="tarifa-precio">${tarifa.precio}</div>
+      <ul class="tarifa-list">${tarifa.lista.map(item=>`<li><span>${item}</span></li>`).join('')}</ul>
+      <button class="btn-submit" style="width:100%;margin:0" onclick="openInscripcion()">Inscribirse ahora</button>
+    </div>`).join('');
+}
+
+function openInscripcion(){document.getElementById('modal-inscripcion').classList.add('active');document.body.style.overflow='hidden'}
+function closeInscripcion(){document.getElementById('modal-inscripcion').classList.remove('active');document.body.style.overflow=''}
+function handleSubmit(e){e.preventDefault();alert('¡Gracias por tu inscripción! Pronto nos pondremos en contacto contigo.');closeInscripcion();document.getElementById('form-inscripcion').reset()}
+
+document.getElementById('modal-inscripcion').addEventListener('click',e=>{if(e.target.id==='modal-inscripcion')closeInscripcion()});
+window.addEventListener('resize',()=>{renderDots(carouselArea);updateCarouselPos()});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',()=>closeMenu())});
+
+init();
+</script>
+</body>
+</html>
